@@ -15,7 +15,10 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: linear-gradient(160deg, #ffe8f1 0%, #ffd6e5 48%, #f7b9d2 100%);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255, 255, 255, .72), transparent 28%),
+      radial-gradient(circle at 80% 20%, rgba(255, 190, 218, .62), transparent 30%),
+      linear-gradient(160deg, #ffe8f1 0%, #ffd6e5 46%, #f7b9d2 100%);
     font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
   }
 
@@ -35,8 +38,8 @@
     justify-content: center;
     text-align: center;
     padding: 30px;
-    background: rgba(255, 224, 236, .72);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 224, 236, .76);
+    backdrop-filter: blur(10px);
     transition: opacity 1s ease, visibility 1s ease;
   }
 
@@ -51,7 +54,7 @@
     font-size: clamp(34px, 8vw, 60px);
     letter-spacing: 8px;
     margin-bottom: 18px;
-    text-shadow: 0 2px 14px rgba(255, 255, 255, .9);
+    text-shadow: 0 2px 18px rgba(255, 255, 255, .95);
   }
 
   .start-screen p {
@@ -70,13 +73,13 @@
     letter-spacing: 3px;
     cursor: pointer;
     background: linear-gradient(135deg, #ff6f91, #d84777);
-    box-shadow: 0 10px 26px rgba(216, 71, 119, .35);
+    box-shadow: 0 10px 28px rgba(216, 71, 119, .38);
     transition: transform .2s ease, box-shadow .2s ease;
   }
 
   .start-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 32px rgba(216, 71, 119, .45);
+    box-shadow: 0 14px 34px rgba(216, 71, 119, .48);
   }
 
   .music-btn {
@@ -90,37 +93,39 @@
     color: #9b315b;
     font-size: 14px;
     cursor: pointer;
-    background: rgba(255, 255, 255, .75);
-    box-shadow: 0 5px 18px rgba(155, 49, 91, .15);
+    background: rgba(255, 255, 255, .78);
+    box-shadow: 0 5px 18px rgba(155, 49, 91, .16);
     display: none;
   }
 
   .title {
     position: fixed;
-    top: 10vh;
+    top: 9vh;
     left: 50%;
     transform: translateX(-50%);
     z-index: 3;
     color: #9b315b;
     font-size: clamp(34px, 7vw, 64px);
     letter-spacing: 10px;
-    text-shadow: 0 2px 14px rgba(255, 255, 255, .9);
+    text-shadow: 0 2px 18px rgba(255, 255, 255, .95);
     opacity: 0;
     animation: titleShow 2.8s ease forwards;
     text-align: center;
+    pointer-events: none;
   }
 
   .hint {
     position: fixed;
-    bottom: 38px;
+    bottom: 34px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 3;
-    color: rgba(139, 48, 88, .7);
+    color: rgba(139, 48, 88, .72);
     font-size: 14px;
     letter-spacing: 2px;
     opacity: 0;
     animation: hintShow 1.5s ease 2s forwards;
+    pointer-events: none;
   }
 
   .letter-wrap {
@@ -134,8 +139,8 @@
     padding: 9vh 22px 8vh;
     background: radial-gradient(
       circle at center,
-      rgba(255, 239, 246, .78),
-      rgba(255, 205, 225, .9)
+      rgba(255, 239, 246, .82),
+      rgba(255, 205, 225, .92)
     );
     opacity: 0;
     visibility: hidden;
@@ -152,7 +157,7 @@
     color: #652440;
     line-height: 2.15;
     font-size: clamp(16px, 2.2vw, 19px);
-    text-shadow: 0 1px 4px rgba(255, 255, 255, .65);
+    text-shadow: 0 1px 5px rgba(255, 255, 255, .75);
   }
 
   .letter p {
@@ -186,7 +191,7 @@
   @media (max-width: 600px) {
     .title {
       letter-spacing: 6px;
-      top: 8vh;
+      top: 7vh;
     }
 
     .letter-wrap {
@@ -221,23 +226,25 @@
 <button class="music-btn" id="musicBtn">暂停音乐</button>
 
 <div class="title">新年快乐</div>
-<div class="hint">点击屏幕，可继续放烟花</div>
+<div class="hint">点击屏幕，再放一朵烟花</div>
 
 <div class="letter-wrap" id="letterWrap">
   <article class="letter">
     <p>亲爱的辰宝：</p>
 
-    <p>当你看到这段话时，我们已经站在 2026 的末尾，即将步入 2027。元旦快乐，我的辰宝，愿你平安喜乐。</p>
+    <p>当你看到这段话时，我们已经站在 2026 的末尾，即将步入 2027。这是我们的第一个跨年耶。元旦快乐，我的辰宝，愿你平安喜乐。</p>
 
-    <p>每每想起你，我都感叹命运实在偏爱我，偏偏在这一年的最后，让你来到我的生命里。谢谢你出现，你是我此生得到最盛大的馈赠，我由衷感激。</p>
+    <p>每每想起你，我都感叹命运实在偏爱我，偏偏在这一年的最后，让你来到我的生命里。谢谢你出现，你是我此生收到的最盛大的馈赠，我由衷感激。</p>
 
-    <p>视频时我静静看着你不说话，不是没有话要讲，是爱意漫过心口，汹涌到不知该如何表达。你对我而言，是那种一想起，内心就会变得安定明亮的存在。只要你在，就足够。</p>
+    <p>和你打视频时，有时我会静静看着你，不说话。不是没有话要讲，而是爱意漫过心口，汹涌到不知该如何表达。你对我而言，是那种一想起，内心就会变得安定明亮的存在。只要你在，就足够。</p>
 
-    <p>请你相信小狗的坚定，相信这个愿意倾尽所有、all in 的我。你早已深深烙在我心底最柔软的地方，是我割舍不掉、不可分割的一部分。这世界浮躁又匆匆，我不奢求短暂的热烈，只想和你慢慢相伴，从今往后，年年岁岁，朝朝暮暮。</p>
+    <p>我爱你，爱的是全部的你。爱你的明媚，也爱你的不完美。爱你需要理由吗？不需要。你的灵魂让我上瘾，而你的存在，本身就是我爱你的理由。世间万物，都抵不过你对我微笑。</p>
+
+    <p>请你相信小狗的坚定，也请相信愿意 all in 的我，我比任何人都清楚地确定我未来的爱人只可能是你，你可以反复确认我的爱意，我不走，我一直在。你早已深深烙在我心底最柔软的地方，是我割舍不掉、不可分割的一部分。这世界浮躁又匆匆，我不奢求短暂的热烈，只想和你慢慢相伴。从今往后，年年岁岁，朝朝暮暮。</p>
 
     <p>往后的旅途，不再是我一个人的单程票。是你，是我，是我们。</p>
 
-    <p>祝我们旅途愉快，也愿我们一路相依，岁岁相伴，长久相依。</p>
+    <p>祝我们旅途愉快。愿我们一路相伴，岁岁相依，长久不离。</p>
   </article>
 </div>
 
@@ -251,67 +258,163 @@
   const musicBtn = document.getElementById("musicBtn");
   const bgMusic = document.getElementById("bgMusic");
 
-  let started = false;
   let W = canvas.width = window.innerWidth;
   let H = canvas.height = window.innerHeight;
-
-  window.addEventListener("resize", () => {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  });
+  let started = false;
+  let readingMode = false;
 
   const particles = [];
+  const rockets = [];
   const hearts = [];
   const stars = [];
+  const meteors = [];
 
-  const colors = [
+  const palette = [
     "#ff6f91",
     "#ff9671",
     "#ffc75f",
     "#f9f871",
     "#c77dff",
-    "#ffffff"
+    "#7bdff2",
+    "#ffffff",
+    "#ffd1dc"
   ];
 
   class Particle {
-    constructor(x, y, color) {
+    constructor(x, y, color, size, speed, gravity) {
+      const angle = Math.random() * Math.PI * 2;
+      const velocity = Math.random() * speed;
+
       this.x = x;
       this.y = y;
-      this.vx = (Math.random() - 0.5) * 8;
-      this.vy = (Math.random() - 0.5) * 8;
+      this.vx = Math.cos(angle) * velocity;
+      this.vy = Math.sin(angle) * velocity;
       this.alpha = 1;
       this.color = color;
-      this.size = Math.random() * 2 + 1.2;
+      this.size = size;
+      this.gravity = gravity;
+      this.friction = 0.985;
+      this.trail = [];
+      this.maxTrail = 8;
     }
 
     update() {
+      this.trail.push({ x: this.x, y: this.y });
+
+      if (this.trail.length > this.maxTrail) {
+        this.trail.shift();
+      }
+
       this.x += this.vx;
       this.y += this.vy;
-      this.vy += 0.045;
-      this.vx *= 0.992;
-      this.vy *= 0.992;
-      this.alpha -= 0.012;
+      this.vy += this.gravity;
+      this.vx *= this.friction;
+      this.vy *= this.friction;
+      this.alpha -= 0.011;
     }
 
     draw() {
+      if (this.trail.length > 1) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha * 0.35, 0);
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = this.size * 0.7;
+        ctx.beginPath();
+        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+
+        for (let i = 1; i < this.trail.length; i++) {
+          ctx.lineTo(this.trail[i].x, this.trail[i].y);
+        }
+
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.save();
       ctx.globalAlpha = Math.max(this.alpha, 0);
       ctx.fillStyle = this.color;
+      ctx.shadowColor = this.color;
+      ctx.shadowBlur = 12;
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  class Rocket {
+    constructor(targetX, targetY, type) {
+      this.x = Math.random() * W;
+      this.y = H + 10;
+      this.targetX = targetX;
+      this.targetY = targetY;
+      this.vx = (targetX - this.x) / 70;
+      this.vy = -Math.sqrt(2 * 0.045 * (H - targetY));
+      this.color = palette[Math.floor(Math.random() * palette.length)];
+      this.type = type;
+      this.trail = [];
+    }
+
+    update() {
+      this.trail.push({ x: this.x, y: this.y });
+
+      if (this.trail.length > 12) {
+        this.trail.shift();
+      }
+
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vy += 0.045;
+
+      if (this.vy >= 0 || this.y <= this.targetY) {
+        this.explode();
+        return false;
+      }
+
+      return true;
+    }
+
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = 0.9;
+      ctx.strokeStyle = this.color;
+      ctx.lineWidth = 2;
+      ctx.shadowColor = this.color;
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+
+      if (this.trail.length) {
+        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+        for (const point of this.trail) {
+          ctx.lineTo(point.x, point.y);
+        }
+      }
+
+      ctx.lineTo(this.x, this.y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    explode() {
+      createExplosion(this.targetX, this.targetY, this.color, this.type);
     }
   }
 
   class Heart {
     constructor() {
       this.reset(true);
-      this.size = Math.random() * 14 + 8;
-      this.speed = Math.random() * 0.45 + 0.18;
-      this.sway = Math.random() * 1.2 + 0.3;
+      this.size = Math.random() * 13 + 7;
+      this.speed = Math.random() * 0.38 + 0.15;
+      this.sway = Math.random() * 1.1 + 0.3;
       this.phase = Math.random() * Math.PI * 2;
       this.color = Math.random() > 0.5
-        ? "rgba(255, 111, 145, .42)"
-        : "rgba(255, 150, 177, .36)";
+        ? "rgba(255, 111, 145, .38)"
+        : "rgba(255, 150, 177, .32)";
     }
 
     reset(initial = false) {
@@ -321,8 +424,8 @@
 
     update() {
       this.y -= this.speed;
-      this.phase += 0.018;
-      this.x += Math.sin(this.phase) * this.sway * 0.35;
+      this.phase += 0.015;
+      this.x += Math.sin(this.phase) * this.sway * 0.3;
 
       if (this.y < -50) {
         this.reset();
@@ -333,7 +436,7 @@
       ctx.save();
       ctx.translate(this.x, this.y);
       ctx.scale(this.size / 20, this.size / 20);
-      ctx.globalAlpha = 0.75;
+      ctx.globalAlpha = 0.72;
       ctx.fillStyle = this.color;
       ctx.beginPath();
       ctx.moveTo(0, 6);
@@ -348,36 +451,43 @@
     constructor() {
       this.x = Math.random() * W;
       this.y = Math.random() * H;
-      this.size = Math.random() * 2.4 + 0.8;
+      this.size = Math.random() * 2.2 + 0.7;
       this.phase = Math.random() * Math.PI * 2;
-      this.speed = Math.random() * 0.035 + 0.015;
+      this.speed = Math.random() * 0.035 + 0.012;
+      this.layer = Math.random() > 0.55 ? 2 : 1;
     }
 
     update() {
       this.phase += this.speed;
+      this.y += this.layer * 0.015;
+
+      if (this.y > H + 4) {
+        this.y = -4;
+        this.x = Math.random() * W;
+      }
     }
 
     draw() {
-      const twinkle = 0.35 + Math.abs(Math.sin(this.phase)) * 0.65;
+      const twinkle = 0.28 + Math.abs(Math.sin(this.phase)) * 0.72;
 
       ctx.save();
-      ctx.globalAlpha = twinkle;
+      ctx.globalAlpha = twinkle * (this.layer === 2 ? 1 : 0.65);
       ctx.fillStyle = "#ffffff";
       ctx.shadowColor = "rgba(255, 255, 255, .95)";
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = this.layer === 2 ? 10 : 5;
 
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
       ctx.fill();
 
-      if (this.size > 2) {
-        ctx.strokeStyle = "rgba(255, 255, 255, .8)";
+      if (this.size > 2.2) {
+        ctx.strokeStyle = "rgba(255, 255, 255, .78)";
         ctx.lineWidth = 0.7;
         ctx.beginPath();
-        ctx.moveTo(this.x - this.size * 2.5, this.y);
-        ctx.lineTo(this.x + this.size * 2.5, this.y);
-        ctx.moveTo(this.x, this.y - this.size * 2.5);
-        ctx.lineTo(this.x, this.y + this.size * 2.5);
+        ctx.moveTo(this.x - this.size * 2.6, this.y);
+        ctx.lineTo(this.x + this.size * 2.6, this.y);
+        ctx.moveTo(this.x, this.y - this.size * 2.6);
+        ctx.lineTo(this.x, this.y + this.size * 2.6);
         ctx.stroke();
       }
 
@@ -385,28 +495,148 @@
     }
   }
 
-  function createFirework(x, y) {
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    const count = 70 + Math.floor(Math.random() * 45);
+  class Meteor {
+    constructor() {
+      this.reset();
+    }
 
-    for (let i = 0; i < count; i++) {
-      particles.push(new Particle(x, y, color));
+    reset() {
+      this.x = Math.random() * W * 0.8 + W * 0.15;
+      this.y = Math.random() * H * 0.28;
+      this.length = Math.random() * 120 + 70;
+      this.speed = Math.random() * 5 + 4;
+      this.angle = Math.PI * 0.78;
+      this.alpha = Math.random() * 0.55 + 0.25;
+      this.life = Math.random() * 90 + 80;
+    }
+
+    update() {
+      this.x += Math.cos(this.angle) * this.speed;
+      this.y += Math.sin(this.angle) * this.speed;
+      this.life -= 1;
+
+      if (this.life <= 0 || this.x < -160 || this.y > H * 0.55) {
+        this.reset();
+      }
+    }
+
+    draw() {
+      const tailX = this.x - Math.cos(this.angle) * this.length;
+      const tailY = this.y - Math.sin(this.angle) * this.length;
+
+      const gradient = ctx.createLinearGradient(
+        this.x,
+        this.y,
+        tailX,
+        tailY
+      );
+
+      gradient.addColorStop(0, `rgba(255,255,255,${this.alpha})`);
+      gradient.addColorStop(1, "rgba(255,255,255,0)");
+
+      ctx.save();
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 1.8;
+      ctx.shadowColor = "rgba(255,255,255,.9)";
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(this.x, this.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.stroke();
+      ctx.restore();
     }
   }
 
-  function autoFirework() {
-    createFirework(
-      Math.random() * W,
-      Math.random() * H * 0.45 + H * 0.08
-    );
+  function createExplosion(x, y, color, type = "normal") {
+    const isGrand = type === "grand";
+    const isRing = type === "ring";
+    const count = isGrand ? 150 : isRing ? 95 : 75;
+    const speed = isGrand ? 9.5 : isRing ? 7.2 : 6.2;
+    const size = isGrand ? 2.4 : 1.8;
+
+    if (isRing) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const particle = new Particle(
+          x,
+          y,
+          color,
+          size,
+          speed,
+          0.035
+        );
+
+        particle.vx = Math.cos(angle) * speed * (0.92 + Math.random() * 0.12);
+        particle.vy = Math.sin(angle) * speed * (0.92 + Math.random() * 0.12);
+        particles.push(particle);
+      }
+    } else {
+      for (let i = 0; i < count; i++) {
+        particles.push(
+          new Particle(
+            x,
+            y,
+            color,
+            size,
+            speed,
+            isGrand ? 0.055 : 0.045
+          )
+        );
+      }
+    }
+
+    if (isGrand) {
+      const secondColor = palette[Math.floor(Math.random() * palette.length)];
+
+      for (let i = 0; i < 55; i++) {
+        const particle = new Particle(
+          x,
+          y,
+          secondColor,
+          1.5,
+          4.5,
+          0.035
+        );
+        particles.push(particle);
+      }
+    }
+  }
+
+  function launchFirework(x, y, type) {
+    rockets.push(new Rocket(x, y, type));
+  }
+
+  function randomFirework() {
+    const x = W * (0.12 + Math.random() * 0.76);
+    const y = H * (0.12 + Math.random() * 0.32);
+    const random = Math.random();
+    const type = random > 0.78 ? "grand" : random > 0.48 ? "ring" : "normal";
+
+    launchFirework(x, y, type);
+  }
+
+  function grandShow() {
+    const positions = [
+      [W * 0.22, H * 0.24],
+      [W * 0.5, H * 0.18],
+      [W * 0.78, H * 0.26]
+    ];
+
+    positions.forEach((point, index) => {
+      setTimeout(() => {
+        launchFirework(point[0], point[1], index === 1 ? "grand" : "ring");
+      }, index * 260);
+    });
   }
 
   function initDecorations() {
     hearts.length = 0;
     stars.length = 0;
+    meteors.length = 0;
 
-    const heartCount = Math.min(28, Math.floor(W / 45));
-    const starCount = Math.min(70, Math.floor(W / 18));
+    const heartCount = Math.min(22, Math.floor(W / 55));
+    const starCount = Math.min(150, Math.floor(W / 9));
+    const meteorCount = W > 900 ? 3 : 2;
 
     for (let i = 0; i < heartCount; i++) {
       hearts.push(new Heart());
@@ -414,6 +644,10 @@
 
     for (let i = 0; i < starCount; i++) {
       stars.push(new Star());
+    }
+
+    for (let i = 0; i < meteorCount; i++) {
+      meteors.push(new Meteor());
     }
   }
 
@@ -425,13 +659,27 @@
       star.draw();
     });
 
+    meteors.forEach(meteor => {
+      meteor.update();
+      meteor.draw();
+    });
+
     hearts.forEach(heart => {
       heart.update();
       heart.draw();
     });
 
-    ctx.fillStyle = "rgba(255, 214, 229, 0.16)";
+    ctx.fillStyle = "rgba(255, 214, 229, 0.08)";
     ctx.fillRect(0, 0, W, H);
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+      const alive = rockets[i].update();
+      rockets[i].draw();
+
+      if (!alive) {
+        rockets.splice(i, 1);
+      }
+    }
 
     for (let i = particles.length - 1; i >= 0; i--) {
       particles[i].update();
@@ -447,12 +695,13 @@
   }
 
   function showLetter() {
+    readingMode = true;
     letterWrap.classList.add("show");
 
     paragraphs.forEach((paragraph, index) => {
       setTimeout(() => {
         paragraph.classList.add("visible");
-      }, 900 + index * 1800);
+      }, 850 + index * 1700);
     });
   }
 
@@ -467,18 +716,16 @@
       musicBtn.textContent = "开启音乐";
     });
 
-    autoFirework();
-    setTimeout(autoFirework, 700);
-    setTimeout(autoFirework, 1400);
-    setTimeout(autoFirework, 2200);
+    grandShow();
 
-    setTimeout(showLetter, 4200);
+    setTimeout(grandShow, 2200);
+    setTimeout(showLetter, 4300);
 
     setInterval(() => {
-      if (Math.random() > 0.35) {
-        autoFirework();
+      if (!readingMode || Math.random() > 0.35) {
+        randomFirework();
       }
-    }, 1800);
+    }, readingMode ? 2600 : 1350);
   }
 
   startBtn.addEventListener("click", startExperience);
@@ -493,13 +740,23 @@
     }
   });
 
-  window.addEventListener("click", (event) => {
-    if (started) {
-      createFirework(event.clientX, event.clientY);
-    }
+  window.addEventListener("click", event => {
+    if (!started) return;
+
+    const type = Math.random() > 0.72 ? "grand" : "normal";
+    createExplosion(
+      event.clientX,
+      event.clientY,
+      palette[Math.floor(Math.random() * palette.length)],
+      type
+    );
   });
 
-  window.addEventListener("resize", initDecorations);
+  window.addEventListener("resize", () => {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    initDecorations();
+  });
 
   initDecorations();
   loop();
